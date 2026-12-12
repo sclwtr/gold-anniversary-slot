@@ -58,6 +58,15 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align
 
 .cf{position:fixed;top:-20px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:10;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+
+#card{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(5,3,10,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .6s}
+#card.show{opacity:1;pointer-events:auto}
+#card img{display:block;max-width:min(96vw,1100px);max-height:86vh;border-radius:12px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 3px #f5c542;transform:scale(.6) rotate(-4deg);transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+#card.show img{transform:none}
+#card .x{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -99,6 +108,8 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align
 </div>
 
 <button id="start" type="button">START</button>
+
+<div id="card"><button class="x" type="button" aria-label="Chiudi">✕</button><img src="biglietto-auguri.jpg" alt="Biglietto di auguri"></div>
 
 <script>
 /* ---------- simboli (disegni 144×100) ---------- */
@@ -257,12 +268,14 @@ const reels=[...document.querySelectorAll('.reel')].map(el=>({el,strip:el.queryS
 })();
 reels.forEach(r=>r.strip.replaceChildren(...r.vis.map(k=>cell(k,false))));
 
-const btn=document.getElementById('start'),win=document.getElementById('win');
-let busy=false;
+const btn=document.getElementById('start'),win=document.getElementById('win'),card=document.getElementById('card');
+let busy=false,cardTimer;
+card.addEventListener('click',()=>card.classList.remove('show'));
 
 function spin(){
   if(busy)return;busy=true;btn.disabled=true;
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}
+  clearTimeout(cardTimer);card.classList.remove('show');
   win.classList.remove('show');cab.classList.remove('win');
   beep(220,0,.25,'sawtooth',.04);
   setTimeout(startReels,150);
@@ -305,6 +318,7 @@ function startReels(){
         setTimeout(()=>{                    // tutti fermi: la scritta diventa leggibile insieme
           reels.forEach(x=>x.strip.children[x.T].querySelector('.quel').classList.add('sharp'));
           setTimeout(victory,450);
+          cardTimer=setTimeout(()=>card.classList.add('show'),5000);   // biglietto 5 s dopo le tre scritte
         },300);
       }
     },dur);
