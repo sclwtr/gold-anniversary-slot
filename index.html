@@ -252,7 +252,7 @@ function beep(f,t=0,d=.08,type='square',v=.05){
 /* ---------- rulli ---------- */
 const reels=[...document.querySelectorAll('.reel')].map(el=>({el,strip:el.querySelector('.strip')}));
 (function initVis(){                      // avvio: solo immagini, nessuna ripetizione di fila né tris
-  const top=rowNotTriple(), mid=rowNotTriple(top.map(k=>[k])), bot=rowNotTriple(mid.map(k=>[k]));
+  const top=rowNotTriple(), mid=rowNotTriple(top.map(k=>[k])), bot=rowNotTriple(top.map((k,i)=>[k,mid[i]]));
   reels.forEach((r,i)=>r.vis=[top[i],mid[i],bot[i]]);
 })();
 reels.forEach(r=>r.strip.replaceChildren(...r.vis.map(k=>cell(k,false))));
@@ -270,16 +270,16 @@ function spin(){
 
 function startReels(){
   let stopped=0;
-  const tops=rowNotTriple(), bots=rowNotTriple();   // righe sopra e sotto: mai tre uguali
+  const tops=rowNotTriple(), bots=rowNotTriple(tops.map(k=>[k]));   // righe sopra e sotto: mai tre uguali; in ogni rullo sopra ≠ sotto
   const tick=setInterval(()=>beep(1100+Math.random()*300,0,.02,'square',.025),75);
   reels.forEach((r,i)=>{
     const H=r.el.clientHeight/3;
     const L=55+i*14, T=L-2;
     const fixed={[T-1]:tops[i],[T]:'quel',[T+1]:bots[i]};
     const keys=r.vis.slice();
-    for(let j=3;j<L;j++){                 // mai due simboli uguali di fila
+    for(let j=3;j<L;j++){                 // in ogni gruppo di 3 caselle consecutive: tutte diverse
       if(fixed[j]){keys.push(fixed[j]);continue;}
-      const ex=[keys[j-1]];if(fixed[j+1])ex.push(fixed[j+1]);
+      const ex=[keys[j-1],keys[j-2]];if(fixed[j+1])ex.push(fixed[j+1]);if(fixed[j+2])ex.push(fixed[j+2]);
       keys.push(pick(ALL,ex));
     }
     const wasSharp=r.vis[1]==='quel'&&r.el.querySelector('.quel.sharp');
