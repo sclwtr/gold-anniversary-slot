@@ -76,6 +76,11 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align
     <linearGradient id="gSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fae6ad"/><stop offset="1" stop-color="#e7bf72"/></linearGradient>
     <linearGradient id="gSunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset=".6" stop-color="#ffb35c"/><stop offset="1" stop-color="#ffe0a3"/></linearGradient>
     <linearGradient id="gDune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c271"/><stop offset="1" stop-color="#cf8f3e"/></linearGradient>
+    <linearGradient id="gMed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4da3e8"/><stop offset="1" stop-color="#fbe3bf"/></linearGradient>
+    <linearGradient id="gMarble" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#dccfb4"/></linearGradient>
+    <linearGradient id="gCol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#e6dac2"/><stop offset="1" stop-color="#b9aa8c"/></linearGradient>
+    <linearGradient id="gMoai" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a7d6e"/><stop offset=".55" stop-color="#5f554a"/><stop offset="1" stop-color="#3c352e"/></linearGradient>
+    <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb24a"/><stop offset="1" stop-color="#4a7a2a"/></linearGradient>
     <radialGradient id="rSun"><stop offset="0" stop-color="#fffbe0"/><stop offset=".7" stop-color="#ffe066"/><stop offset="1" stop-color="#ffc93c"/></radialGradient>
     <radialGradient id="rGlow"><stop offset="0" stop-color="#fff3c0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c0" stop-opacity="0"/></radialGradient>
     <pattern id="pLattice" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><path d="M0 0L2.6 2.6M2.6 0L0 2.6" stroke="#2e1a0b" stroke-opacity=".45" stroke-width=".35"/></pattern>
@@ -171,9 +176,55 @@ function piramidi(){
     <g fill="#5b3214"><path d="M12 96 Q10 84 14 74" stroke="#5b3214" stroke-width="1.8" fill="none"/>
       <path d="M14 74 Q6 70 1 76 Q8 72 14 75Z"/><path d="M14 74 Q22 69 27 75 Q20 72 14 75Z"/><path d="M14 74 Q11 66 5 66 Q11 69 14 75Z"/><path d="M14 74 Q18 66 24 67 Q18 69 14 75Z"/></g></svg>`;
 }
-const SYMS={eiffel:eiffel(),colosseo:colosseo(),spiaggia:spiaggia(),piramidi:piramidi()};
-const IMG=['eiffel','colosseo','spiaggia','piramidi'];
+function tempio(){
+  let cols='';const n=8,x0=35,x1=109,cw=5.4,step=(x1-x0-cw)/(n-1);
+  for(let i=0;i<n;i++){const x=x0+i*step;
+    cols+=`<rect x="${x}" y="34" width="${cw}" height="28" fill="url(#gCol)"/>
+      <path d="M${x+1.5} 35V61M${x+2.7} 35V61M${x+3.9} 35V61" stroke="#a8977a" stroke-opacity=".45" stroke-width=".35"/>
+      <rect x="${x-.9}" y="32" width="${cw+1.8}" height="2.4" rx=".5" fill="#efe6d2"/>`;}
+  let tri='';for(let x=33;x<111;x+=6)tri+=`<rect x="${x}" y="24.6" width="2" height="3" fill="#bcae92"/>`;
+  return V+`<rect width="144" height="100" fill="url(#gMed)"/>
+    <circle cx="120" cy="20" r="14" fill="url(#rGlow)"/><circle cx="120" cy="20" r="6.5" fill="url(#rSun)"/>
+    <rect y="56" width="144" height="12" fill="#2a7fc0"/><path d="M8 60h10M50 62h8M96 59h9M126 63h7" stroke="#fff" stroke-width=".8" opacity=".6"/>
+    <path d="M0 76 Q40 60 72 64 T144 70 V100 H0Z" fill="#c2a878"/>
+    <path d="M0 86 Q50 78 100 86 T144 84 V100 H0Z" fill="#a98f5f"/>
+    <rect x="33" y="33" width="78" height="29" fill="#9b8b70"/>
+    ${cols}
+    <rect x="31" y="28" width="82" height="4.5" fill="url(#gMarble)"/><rect x="31" y="24" width="82" height="4" fill="#e9dfc8"/>${tri}
+    <rect x="29" y="21.6" width="86" height="2.6" fill="#f7f0e0"/>
+    <polygon points="29,21.8 72,7 115,21.8" fill="url(#gMarble)"/><polygon points="35,20.4 72,10 109,20.4" fill="#d8caad"/>
+    <rect x="32" y="62" width="80" height="3.6" fill="#efe5cf"/><rect x="29" y="65.6" width="86" height="3.6" fill="#ddd0b4"/><rect x="26" y="69.2" width="92" height="3.6" fill="#c9bb9c"/>
+    <rect x="26" y="72.8" width="92" height="1.2" fill="#000" opacity=".12"/>
+    <path d="M14 88 Q12 78 16 70" stroke="#6b5a45" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <g fill="#7f9156"><ellipse cx="15" cy="66" rx="10" ry="6"/><ellipse cx="8" cy="70" rx="6" ry="4"/><ellipse cx="22" cy="70" rx="6" ry="4"/></g>
+    <g fill="#9aab6c" opacity=".8"><ellipse cx="13" cy="64" rx="5" ry="2.5"/><ellipse cx="20" cy="67" rx="3" ry="1.8"/></g></svg>`;
+}
+function moai(){
+  const head=c=>`<path d="M${c-12} 27 Q${c-12} 20 ${c} 20 Q${c+12} 20 ${c+12} 27 L${c+13} 52 Q${c+13} 58 ${c+9} 60 L${c+16} 64 L${c+17} 86 H${c-17} L${c-16} 64 L${c-9} 60 Q${c-13} 58 ${c-13} 52 Z" fill="url(#gMoai)"/>
+    <rect x="${c-15.5}" y="31" width="3" height="20" rx="1.5" fill="#4f463c"/><rect x="${c+12.5}" y="31" width="3" height="20" rx="1.5" fill="#3a332c"/>
+    <path d="M${c-11} 33.5 Q${c} 30.5 ${c+11} 33.5 L${c+11} 36.5 Q${c} 34 ${c-11} 36.5 Z" fill="#9a8c7b"/>
+    <ellipse cx="${c-5.5}" cy="38.5" rx="4" ry="2.2" fill="#2e2822"/><ellipse cx="${c+5.5}" cy="38.5" rx="4" ry="2.2" fill="#2e2822"/>
+    <path d="M${c-1.6} 36 L${c-4.2} 48 Q${c} 50.5 ${c+4.2} 48 L${c+1.6} 36 Z" fill="#8f8170"/>
+    <path d="M${c-4.2} 48 Q${c} 50.5 ${c+4.2} 48" stroke="#2e2822" stroke-width=".9" fill="none"/>
+    <path d="M${c-5.5} 54 Q${c} 52.6 ${c+5.5} 54" stroke="#2e2822" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <path d="M${c-13} 68 Q${c-11} 78 ${c-3} 79 M${c+13} 68 Q${c+11} 78 ${c+3} 79" stroke="#3a332c" stroke-width="1" fill="none" opacity=".8"/>`;
+  return V+`<rect width="144" height="100" fill="url(#gSky)"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="22" cy="16" rx="13" ry="4"/><ellipse cx="30" cy="13" rx="8" ry="4"/><ellipse cx="104" cy="12" rx="12" ry="3.5"/></g>
+    <rect y="50" width="144" height="16" fill="#1c6fb3"/><path d="M6 55h9M46 58h7M118 54h9M84 60h6" stroke="#fff" stroke-width=".8" opacity=".6"/>
+    <path d="M0 62 Q36 54 72 60 T144 58 V100 H0Z" fill="url(#gHill)"/>
+    <rect x="22" y="84" width="122" height="5" fill="#6d6458"/><rect x="22" y="84" width="122" height="1" fill="#958a7b"/>
+    <g transform="translate(44.1 28.1) scale(.65)">${head(126)}</g>
+    <g transform="translate(20 17.2) scale(.8)">${head(98)}</g>
+    ${head(52)}
+    <path d="M50.5 20.5 Q52 15 62 15.5 Q66 16 64 21 Q58 19 50.5 20.5Z" fill="none"/>
+    <path d="M0 92 Q60 86 144 92 V100 H0Z" fill="#3f6b24"/></svg>`;
+}
+const SYMS={eiffel:eiffel(),colosseo:colosseo(),spiaggia:spiaggia(),piramidi:piramidi(),tempio:tempio(),moai:moai()};
+const IMG=['eiffel','colosseo','spiaggia','piramidi','tempio','moai'];
 const ALL=[...IMG,'quel'];
+const pick=(pool,ex=[])=>rand(pool.filter(k=>!ex.includes(k)));
+// una riga di 3 immagini che non siano tutte uguali
+function rowNotTriple(exPerReel=[[],[],[]]){let r;do{r=[0,1,2].map(i=>pick(IMG,exPerReel[i]));}while(r[0]===r[1]&&r[1]===r[2]);return r;}
 const rand=a=>a[Math.floor(Math.random()*a.length)];
 
 function cell(k,sharp){
@@ -199,7 +250,11 @@ function beep(f,t=0,d=.08,type='square',v=.05){
 }
 
 /* ---------- rulli ---------- */
-const reels=[...document.querySelectorAll('.reel')].map(el=>({el,strip:el.querySelector('.strip'),vis:[rand(IMG),rand(IMG),rand(IMG)]}));
+const reels=[...document.querySelectorAll('.reel')].map(el=>({el,strip:el.querySelector('.strip')}));
+(function initVis(){                      // avvio: solo immagini, nessuna ripetizione di fila né tris
+  const top=rowNotTriple(), mid=rowNotTriple(top.map(k=>[k])), bot=rowNotTriple(mid.map(k=>[k]));
+  reels.forEach((r,i)=>r.vis=[top[i],mid[i],bot[i]]);
+})();
 reels.forEach(r=>r.strip.replaceChildren(...r.vis.map(k=>cell(k,false))));
 
 const btn=document.getElementById('start'),win=document.getElementById('win');
@@ -215,13 +270,18 @@ function spin(){
 
 function startReels(){
   let stopped=0;
+  const tops=rowNotTriple(), bots=rowNotTriple();   // righe sopra e sotto: mai tre uguali
   const tick=setInterval(()=>beep(1100+Math.random()*300,0,.02,'square',.025),75);
   reels.forEach((r,i)=>{
     const H=r.el.clientHeight/3;
     const L=55+i*14, T=L-2;
+    const fixed={[T-1]:tops[i],[T]:'quel',[T+1]:bots[i]};
     const keys=r.vis.slice();
-    for(let j=3;j<L;j++)keys.push(rand(ALL));
-    keys[T-1]=rand(IMG);keys[T]='quel';keys[T+1]=rand(IMG);
+    for(let j=3;j<L;j++){                 // mai due simboli uguali di fila
+      if(fixed[j]){keys.push(fixed[j]);continue;}
+      const ex=[keys[j-1]];if(fixed[j+1])ex.push(fixed[j+1]);
+      keys.push(pick(ALL,ex));
+    }
     const wasSharp=r.vis[1]==='quel'&&r.el.querySelector('.quel.sharp');
     const s=r.strip;
     s.style.transition='none';s.style.transform='translateY(0)';
